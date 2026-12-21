@@ -35,7 +35,11 @@ body{font:15px/1.5 "Noto Serif",Georgia,serif}
 #ctl button,#ctl label{all:unset;cursor:pointer;font:600 11px "JetBrains Mono",monospace;color:#f1e6ee;padding:9px 13px;border-radius:999px;background:rgba(40,18,34,.7);border:1px solid rgba(255,127,200,.35);backdrop-filter:blur(6px)}
 #ctl button:hover,#ctl label:hover{border-color:var(--pink)}
 #ctl :focus-visible{outline:2px solid var(--pink)}
-#load{position:fixed;inset:0;display:grid;place-items:center;font:italic 500 28px "Cormorant Garamond",serif;color:#e9d9e4;z-index:5;background:var(--bg);transition:opacity .8s}
+#load{position:fixed;inset:0;display:grid;place-items:center;align-content:center;gap:14px;font:italic 500 28px "Cormorant Garamond",serif;color:#e9d9e4;z-index:5;background:rgba(5,3,5,.94);transition:opacity .8s;text-align:center;padding:24px}
+#load button{all:unset;cursor:pointer;font:italic 500 clamp(34px,6vw,58px)/1.1 "Cormorant Garamond",serif;color:#fff;text-shadow:0 0 40px rgba(80,220,140,.35);padding:12px 22px;border-radius:14px}
+#load button:focus-visible{outline:2px solid #6be3a0}
+#load small{font:500 11px "JetBrains Mono",monospace;letter-spacing:.2em;color:#a99aa6;font-style:normal}
+#load .beat{display:inline-block;animation:beat 1.4s ease-in-out infinite}@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
 @media(max-width:600px){.hud{font-size:10px}#hr{display:none}#ctl{bottom:58px;right:12px}#bar{left:12px;right:12px}#bar button{font-size:9px;letter-spacing:.04em}}
 </style>
 <canvas id="stage" aria-label="Portrait made of I love you in many languages"></canvas>
@@ -45,11 +49,12 @@ body{font:15px/1.5 "Noto Serif",Georgia,serif}
 <div id="tip"></div>
 <div id="ctl">
  <button id="play" type="button">❚❚ pause</button>
- <button id="snd" type="button">♪ sound off</button>
+ <button id="snd" type="button">♪ song on</button>
  <label for="file">use your photo</label><input id="file" type="file" accept="image/*" hidden>
 </div>
 <div id="bar"><div class="track"><div class="fill" id="fill"></div></div><div class="marks" id="marks"></div></div>
-<div id="load">writing the letter…</div>
+<div id="load"><span id="ldt">writing the letter…</span></div>
+<audio id="song" src="song.mp3" loop preload="auto"></audio>
 
 <script>
 {
@@ -147,7 +152,8 @@ addEventListener('keydown',e=>{if(e.key===' '&&e.target===document.body){e.preve
 
 // ---------- sound: soft music box ----------
 let AC=null,soundOn=false,nextNote=0,step=0;const notes=[0,4,7,11,12,7,4,2,0,5,9,12,14,12,9,5];
-$('snd').onclick=()=>{try{AC=AC||new AudioContext();AC.resume();soundOn=!soundOn;$('snd').textContent=soundOn?'♪ sound on':'♪ sound off';nextNote=AC.currentTime+.05}catch(e){}};
+const song=$('song');
+$('snd').onclick=()=>{if(song.paused){song.play().catch(()=>{});song.muted=false}else{song.muted=!song.muted}$('snd').textContent=song.muted?'♪ song off':'♪ song on'};
 function chime(time,semi,g=.06){const o=AC.createOscillator(),o2=AC.createOscillator(),v=AC.createGain(),f=349.2*Math.pow(2,semi/12);o.type='sine';o2.type='triangle';o.frequency.value=f;o2.frequency.value=f*2;o.connect(v);o2.connect(v);v.connect(AC.destination);v.gain.setValueAtTime(0,time);v.gain.linearRampToValueAtTime(g,time+.01);v.gain.exponentialRampToValueAtTime(.0005,time+2.2);o.start(time);o2.start(time);o.stop(time+2.3);o2.stop(time+2.3)}
 function music(){if(!soundOn||!AC)return;while(nextNote<AC.currentTime+.3){chime(nextNote,notes[step%16]-(step%32<16?0:3),.05);if(step%4===0)chime(nextNote,notes[step%16]-24,.035);nextNote+=.42;step++}}
 
@@ -155,7 +161,7 @@ function music(){if(!soundOn||!AC)return;while(nextNote<AC.currentTime+.3){chime
 const pinkGold=['#ffe9a6','#ff7fc8','#ffd2ec','#f6c3ff','#ffe9a6'];
 function frame(now){
  const dt=Math.min(.05,(now-last)/1000);last=now;
- if(story&&!paused){ts+=dt;if(ts>=TOTAL)ts-=TOTAL;const c=camAt(ts);cam.x=c.x;cam.y=c.y;cam.s=c.s}
+ if(story){if(!paused){ts+=dt;if(ts>=TOTAL)ts-=TOTAL}const c=camAt(ts);cam.x=c.x;cam.y=c.y;cam.s=c.s}
  const tsec=now/1000;
  // spot: in story the scripted cursor, in explore the real pointer
  let target=null;
@@ -216,7 +222,10 @@ window.__lv={seek:v=>{ts=v}};
 // ---------- start ----------
 (async()=>{try{await document.fonts.ready}catch(e){}
  const im=await loadImg(PHOTO);build(im);fit();addEventListener('resize',fit);
- $('load').style.opacity=0;setTimeout(()=>$('load').remove(),900);requestAnimationFrame(frame)})();
+ paused=true;ts=0;requestAnimationFrame(frame);
+ $('load').innerHTML='<small>A LETTER FOR</small><button id="open" type="button">Ammu <span class="beat">💚</span></button><small>TAP TO OPEN · SOUND ON</small>';
+ const open=()=>{song.currentTime=0;song.volume=1;song.play().catch(()=>{});ts=0;paused=false;$('load').style.opacity=0;setTimeout(()=>$('load').remove(),900)};
+ $('open').onclick=open;$('load').addEventListener('click',e=>{if(e.target.id!=='open')open()})})();
 }
 </script>
 </body>
