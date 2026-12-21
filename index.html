@@ -53,13 +53,17 @@ body{font:15px/1.5 "Noto Serif",Georgia,serif}
 <script>
 {
 // ---------- "I love you" in many languages ----------
-const L=[["ENGLISH","I love you"],["TAMIL","நான் உன்னை காதலிக்கிறேன்"],["TELUGU","నేను నిన్ను ప్రేమిస్తున్నాను"],["KANNADA","ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ"],["MALAYALAM","ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു"],["HINDI","मैं तुमसे प्यार करता हूँ"],["BENGALI","আমি তোমাকে ভালোবাসি"],["GUJARATI","હું તને પ્રેમ કરું છું"],["MARATHI","मी तुझ्यावर प्रेम करतो"],["PUNJABI","ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ"],["ODIA","ମୁଁ ତୁମକୁ ଭଲ ପାଏ"],["URDU","میں تم سے محبت کرتا ہوں"],["SINHALA","මම ඔයාට ආදරෙයි"],["NEPALI","म तिमीलाई माया गर्छु"],["ARABIC","أحبك"],["PERSIAN","دوستت دارم"],["HEBREW","אני אוהב אותך"],["TURKISH","Seni seviyorum"],["RUSSIAN","Я тебя люблю"],["UKRAINIAN","Я тебе кохаю"],["POLISH","Kocham cię"],["CZECH","Miluji tě"],["SLOVAK","Ľúbim ťa"],["HUNGARIAN","Szeretlek"],["ROMANIAN","Te iubesc"],["GREEK","Σ' αγαπώ"],["BULGARIAN","Обичам те"],["SERBIAN","Volim te"],["SLOVENIAN","Ljubim te"],["SPANISH","Te amo"],["PORTUGUESE","Eu te amo"],["ITALIAN","Ti amo"],["FRENCH","Je t'aime"],["GERMAN","Ich liebe dich"],["DUTCH","Ik hou van jou"],["SWEDISH","Jag älskar dig"],["NORWEGIAN","Jeg elsker deg"],["DANISH","Jeg elsker dig"],["FINNISH","Minä rakastan sinua"],["ESTONIAN","Ma armastan sind"],["LATVIAN","Es tevi mīlu"],["LITHUANIAN","Aš tave myliu"],["ICELANDIC","Ég elska þig"],["IRISH","Is breá liom thú"],["WELSH","Rwy'n dy garu di"],["JAPANESE","愛してる"],["KOREAN","사랑해"],["CHINESE","我爱你"],["THAI","ฉันรักเธอ"],["VIETNAMESE","Anh yêu em"],["INDONESIAN","Aku cinta kamu"],["MALAY","Saya cintakan awak"],["FILIPINO","Mahal kita"],["SWAHILI","Nakupenda"],["ZULU","Ngiyakuthanda"],["AMHARIC","እወድሻለሁ"],["HAWAIIAN","Aloha au iā ʻoe"],["ALBANIAN","Të dua"],["ARMENIAN","Ես քեզ սիրում եմ"],["GEORGIAN","მიყვარხარ"],["UZBEK","Men seni sevaman"],["KAZAKH","Мен сені сүйемін"]];
+const L=[["ENGLISH","I love you"],["TAMIL","நான் உன்னை காதலிக்கிறேன்"],["TELUGU","నేను నిన్ను ప్రేమిస్తున్నాను"],["KANNADA","ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ"],["MALAYALAM","ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു"],["HINDI","मैं तुमसे प्यार करता हूँ"],["BENGALI","আমি তোমাকে ভালোবাসি"],["GUJARATI","હું તને પ્રેમ કરું છું"],["MARATHI","मी तुझ्यावर प्रेम करतो"],["PUNJABI","ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ"],["ODIA","ମୁଁ ତୁମକୁ ଭଲ ପାଏ"],["URDU","میں تم سے محبت کرتا ہوں"],["SINHALA","මම ඔයාට ආදරෙයි"],["NEPALI","म तिमीलाई माया गर्छु"],["ARABIC","أحبك"],["PERSIAN","دوستت دارم"],["HEBREW","אני אוהב אותך"],["TURKISH","Seni seviyorum"],["RUSSIAN","Я тебя люблю"],["UKRAINIAN","Я тебе кохаю"],["POLISH","Kocham cię"],["CZECH","Miluji tě"],["SLOVAK","Ľúbim ťa"],["HUNGARIAN","Szeretlek"],["ROMANIAN","Te iubesc"],["GREEK","Σ' αγαπώ"],["BULGARIAN","Обичам те"],["SERBIAN","Volim te"],["SLOVENIAN","Ljubim te"],["SPANISH","Te amo"],["PORTUGUESE","Eu te amo"],["ITALIAN","Ti amo"],["FRENCH","Je t'aime"],["GERMAN","Ich liebe dich"],["DUTCH","Ik hou van jou"],["SWEDISH","Jag älskar dig"],["NORWEGIAN","Jeg elsker deg"],["DANISH","Jeg elsker dig"],["FINNISH","Minä rakastan sinua"],["ESTONIAN","Ma armastan sind"],["LATVIAN","Es tevi mīlu"],["LITHUANIAN","Aš tave myliu"],["ICELANDIC","Ég elska þig"],["IRISH","Is breá liom thú"],["WELSH","Rwy'n dy garu di"],["JAPANESE","愛してる"],["KOREAN","사랑해"],["CHINESE","我爱你"],["THAI","ฉันรักเธอ"],["VIETNAMESE","Anh yêu em"],["INDONESIAN","Aku cinta kamu"],["MALAY","Saya cintakan awak"],["FILIPINO","Mahal kita"],["SWAHILI","Nakupenda"],["ZULU","Ngiyakuthanda"],["AMHARIC","እወድሻለሁ"],["HAWAIIAN","Aloha au iā ʻoe"],["ALBANIAN","Të dua"],["ARMENIAN","Ես քեզ սիրում եմ"],["GEORGIAN","მიყვარხარ"],["UZBEK","Men seni sevaman"],["KAZAKH","Мен сені сүйемін"],["HINDI","इश्क़"]];
+const ISHQ=L.length-1;
+// Tamil, Hindi and Telugu come up four times as often as the rest
+const POOL=[];L.forEach((l,i)=>{if(i===ISHQ)return;const n=(i===1||i===2||i===5)?4:1;for(let k=0;k<n;k++)POOL.push(i)});
 const FONT='"Noto Serif",Georgia,"Nirmala UI","Noto Sans Tamil","Noto Sans",serif';
 
 // photo + the spots the story visits (x,y as fractions of the photo)
 const PHOTO='photo.jpg';
-let SPOTS=[{n:'EYE',x:.455,y:.15,z:3.8},{n:'LIPS',x:.40,y:.29,z:4.2},{n:'RING',x:.43,y:.75,z:5},{n:'HAIR',x:.63,y:.12,z:3.6}];
-const CAPS=[[3.6,6.4,'every word, a different language.'],[6.6,9.2,'till the letter became you.'],[19.2,21.6,'every glow is “I love you” in another language.'],[21.8,24.8,'send this to the one<br>you\'d write it for 🤍<small>I LOVE YOU IN '+L.length+' LANGUAGES</small>']];
+// each spot is written in its own language: eyes Tamil, lips Telugu, ring Hindi (ishq), hair Bengali
+let SPOTS=[{n:'EYE',x:.455,y:.15,z:3.8,l:1,r:58},{n:'LIPS',x:.40,y:.29,z:4.2,l:2,r:52},{n:'RING',x:.43,y:.75,z:5,l:ISHQ,r:44},{n:'HAIR',x:.63,y:.12,z:3.6,l:6,r:58}];
+const CAPS=[[3.6,6.4,'every word, a different language.'],[6.6,9.2,'till the letter became you.'],[19.2,21.6,'every glow is “I love you” in another language.'],[21.8,24.8,'send this to the one<br>you\'d write it for 🤍<small>I LOVE YOU IN '+(L.length-1)+' LANGUAGES</small>']];
 
 const $=i=>document.getElementById(i),cv=$('stage'),cx=cv.getContext('2d');
 let W=0,H=0,DPR=1;
@@ -82,7 +86,7 @@ function build(im){
  const mc=document.createElement('canvas').getContext('2d');const wcache={};
  const wid=(t,fs)=>{const key=t;if(!(key in wcache)){mc.font='100px '+FONT;wcache[key]=mc.measureText(t).width/100}return wcache[key]*fs};
  while(y<PH){const fs=sizes[(k*7+3)%sizes.length]*(.9+((k*13)%5)*.05);y+=fs*1.02;let x=-((k*37)%40);
-  while(x<PW){const li=Math.floor(Math.random()*L.length),t=L[li][1],w=wid(t,fs);
+  while(x<PW){let li=POOL[Math.floor(Math.random()*POOL.length)];for(const sp of SPOTS){if(sp.l!=null&&Math.hypot(x+fs*2-sp.x*PW,y-fs*.35-sp.y*PH)<sp.r){li=sp.l;break}}const t=L[li][1],w=wid(t,fs);
    const px=Math.min(SW-1,Math.max(0,((x+w/2)/PW*SW)|0)),py=Math.min(SH-1,Math.max(0,((y-fs*.35)/PH*SH)|0)),o=(py*SW+px)*4;
    const r=samp[o],gg=samp[o+1],b=samp[o+2],lum=nl(r*.299+gg*.587+b*.114);
    words.push({x,y,fs,w,t,li,lum,r,g:gg,b,ph:Math.random()*6.28});used.add(li);x+=w+fs*.45}
@@ -91,7 +95,7 @@ function build(im){
  let best=null,bd=1e9;const hx=PW*.40,hy=PH*.22;
  const hw=wid('I love you',6);for(const w of words){if(w.w<wid('I love you',w.fs)*1.05)continue;const d=Math.hypot(w.x+w.w/2-hx,w.y-hy);if(d<bd){bd=d;best=w}}
  best.t='I love you';best.li=0;best.w=wid('I love you',best.fs);hero=best;
- $('cnt').textContent='words '+words.length.toLocaleString()+' · langs '+used.size;
+ used.delete(ISHQ);$('cnt').textContent='words '+words.length.toLocaleString()+' · langs '+used.size;
  // soft B/W underlay so the face reads clearly under the words
  under=document.createElement('canvas');under.width=Math.min(1400,im.naturalWidth);under.height=Math.round(under.width*PH/PW);
  {const u=under.getContext('2d');u.filter='grayscale(1) contrast(1.25) brightness(1.05)';u.drawImage(im,0,0,under.width,under.height)}
@@ -205,7 +209,7 @@ function drawCursor(tsec){let px,py;if(story){if(spot.a<.05)return;[px,py]=w2s(s
  const g=cx;g.save();g.translate(px,py);g.fillStyle='#fff';g.strokeStyle='rgba(0,0,0,.6)';g.lineWidth=1;g.beginPath();g.moveTo(0,0);g.lineTo(0,17);g.lineTo(4.5,13);g.lineTo(8,20);g.lineTo(10.5,19);g.lineTo(7,12);g.lineTo(13,12);g.closePath();g.fill();g.stroke();g.restore()}
 
 // ---------- your own photo ----------
-$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);try{const im=await loadImg(u);SPOTS=[{n:'EYE',x:.42,y:.38,z:4.2},{n:'LIPS',x:.5,y:.6,z:3.6},{n:'RING',x:.62,y:.85,z:3.4},{n:'HAIR',x:.38,y:.12,z:3}];build(im);fit();ts=0;setStory(true)}catch(err){}};
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);try{const im=await loadImg(u);SPOTS=[{n:'EYE',x:.42,y:.38,z:4.2,l:1,r:58},{n:'LIPS',x:.5,y:.6,z:3.6,l:2,r:52},{n:'RING',x:.62,y:.85,z:3.4,l:ISHQ,r:44},{n:'HAIR',x:.38,y:.12,z:3,l:6,r:58}];build(im);fit();ts=0;setStory(true)}catch(err){}};
 
 window.__lv={seek:v=>{ts=v}};
 // ---------- start ----------
