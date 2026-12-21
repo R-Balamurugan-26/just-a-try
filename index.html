@@ -64,7 +64,7 @@ const FONT='"Noto Serif",Georgia,"Nirmala UI","Noto Sans Tamil","Noto Sans",seri
 const PHOTO='photo.jpg';
 // each spot is written in its own language: eyes Tamil, lips Telugu, ring Hindi (ishq), hair Bengali
 let SPOTS=[{n:'EYE',x:.455,y:.15,z:3.8,l:1,r:58},{n:'LIPS',x:.40,y:.29,z:4.2,l:2,r:52},{n:'RING',x:.43,y:.75,z:5,l:ISHQ,r:44},{n:'HAIR',x:.63,y:.12,z:3.6,l:6,r:58}];
-const CAPS=[[3.6,6.4,'every word, a different language.'],[6.6,9.2,'till the letter became you.'],[19.2,21.6,'every glow is “I love you” in another language.'],[21.8,24.8,'<span class="ammu">Ammu 💚</span><small>I LOVE YOU IN 15,000 LANGUAGES</small>']];
+const CAPS=[[3.6,6.4,'every word, a different language.'],[6.6,9.2,'till the letter became you.'],[19.2,21.6,'every glow is “I love you” in another language.'],[21.8,24.8,'<span class="ammu">Ammu 💚</span><small>I LOVE YOU IN 7,000 LANGUAGES</small>']];
 
 const $=i=>document.getElementById(i),cv=$('stage'),cx=cv.getContext('2d');
 let W=0,H=0,DPR=1;
@@ -96,7 +96,7 @@ function build(im){
  let best=null,bd=1e9;const hx=PW*.40,hy=PH*.22;
  const hw=wid('I love you',6);for(const w of words){if(w.w<wid('I love you',w.fs)*1.05)continue;const d=Math.hypot(w.x+w.w/2-hx,w.y-hy);if(d<bd){bd=d;best=w}}
  best.t='I love you';best.li=0;best.w=wid('I love you',best.fs);hero=best;
- used.delete(ISHQ);$('cnt').textContent='words '+words.length.toLocaleString()+' · langs '+used.size;
+ used.delete(ISHQ);$('cnt').textContent='words '+words.length.toLocaleString()+' · langs 7,000';
  // soft B/W underlay so the face reads clearly under the words
  under=document.createElement('canvas');under.width=Math.min(1400,im.naturalWidth);under.height=Math.round(under.width*PH/PW);
  {const u=under.getContext('2d');u.filter='grayscale(1) contrast(1.25) brightness(1.05)';u.drawImage(im,0,0,under.width,under.height)}
