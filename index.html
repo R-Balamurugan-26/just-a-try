@@ -21,6 +21,7 @@ body{font:15px/1.5 "Noto Serif",Georgia,serif}
 .hud{position:fixed;font:500 11px/1.55 "JetBrains Mono",monospace;color:#cfc3cc;opacity:.85;pointer-events:none;z-index:3}
 #hl{left:18px;top:14px}#hr{right:18px;top:14px;text-align:right}
 #cap{position:fixed;left:50%;top:9vh;transform:translateX(-50%);width:min(92vw,760px);text-align:center;font:italic 500 clamp(26px,4.4vw,48px)/1.15 "Cormorant Garamond",Georgia,serif;color:#fff;text-shadow:0 0 24px rgba(0,0,0,.9),0 0 50px rgba(255,127,200,.25);opacity:0;transition:opacity .9s;pointer-events:none;z-index:3}
+#cap .ammu{font-size:1.5em;text-shadow:0 0 30px rgba(0,0,0,.9),0 0 60px rgba(80,220,140,.35)}
 #cap small{display:block;margin-top:10px;font:500 11px "JetBrains Mono",monospace;letter-spacing:.18em;color:#cdb9c7;font-style:normal}
 #tip{position:fixed;z-index:4;pointer-events:none;padding:5px 10px;border-radius:7px;background:rgba(30,14,26,.82);border:1px solid rgba(255,127,200,.45);font:600 11px "JetBrains Mono",monospace;color:#fff;white-space:nowrap;opacity:0;transition:opacity .25s;backdrop-filter:blur(6px)}
 #tip b{color:var(--pink);font-weight:600}
@@ -63,7 +64,7 @@ const FONT='"Noto Serif",Georgia,"Nirmala UI","Noto Sans Tamil","Noto Sans",seri
 const PHOTO='photo.jpg';
 // each spot is written in its own language: eyes Tamil, lips Telugu, ring Hindi (ishq), hair Bengali
 let SPOTS=[{n:'EYE',x:.455,y:.15,z:3.8,l:1,r:58},{n:'LIPS',x:.40,y:.29,z:4.2,l:2,r:52},{n:'RING',x:.43,y:.75,z:5,l:ISHQ,r:44},{n:'HAIR',x:.63,y:.12,z:3.6,l:6,r:58}];
-const CAPS=[[3.6,6.4,'every word, a different language.'],[6.6,9.2,'till the letter became you.'],[19.2,21.6,'every glow is “I love you” in another language.'],[21.8,24.8,'send this to the one<br>you\'d write it for 🤍<small>I LOVE YOU IN '+(L.length-1)+' LANGUAGES</small>']];
+const CAPS=[[3.6,6.4,'every word, a different language.'],[6.6,9.2,'till the letter became you.'],[19.2,21.6,'every glow is “I love you” in another language.'],[21.8,24.8,'<span class="ammu">Ammu 💚</span><small>I LOVE YOU IN '+(L.length-1)+' LANGUAGES</small>']];
 
 const $=i=>document.getElementById(i),cv=$('stage'),cx=cv.getContext('2d');
 let W=0,H=0,DPR=1;
