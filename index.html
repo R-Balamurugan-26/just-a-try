@@ -58,7 +58,7 @@ const FONT='"Noto Serif",Georgia,"Nirmala UI","Noto Sans Tamil","Noto Sans",seri
 
 // photo + the spots the story visits (x,y as fractions of the photo)
 const PHOTO='photo.jpg';
-let SPOTS=[{n:'EYE',x:.43,y:.37,z:4.2},{n:'LIPS',x:.5,y:.53,z:3.6},{n:'RING',x:.72,y:.88,z:3.4},{n:'HAIR',x:.4,y:.12,z:3}];
+let SPOTS=[{n:'EYE',x:.455,y:.15,z:3.8},{n:'LIPS',x:.40,y:.29,z:4.2},{n:'RING',x:.43,y:.75,z:5},{n:'HAIR',x:.63,y:.12,z:3.6}];
 const CAPS=[[3.6,6.4,'every word, a different language.'],[6.6,9.2,'till the letter became you.'],[19.2,21.6,'every glow is “I love you” in another language.'],[21.8,24.8,'send this to the one<br>you\'d write it for 🤍<small>I LOVE YOU IN '+L.length+' LANGUAGES</small>']];
 
 const $=i=>document.getElementById(i),cv=$('stage'),cx=cv.getContext('2d');
@@ -73,12 +73,12 @@ function loadImg(src){return new Promise((ok,no)=>{const i=new Image();i.onload=
 
 function build(im){
  img=im;PH=Math.round(PW*im.naturalHeight/im.naturalWidth);
- SW=260;SH=Math.round(SW*PH/PW);const c=document.createElement('canvas');c.width=SW;c.height=SH;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,SW,SH);samp=g.getImageData(0,0,SW,SH).data;
+ SW=520;SH=Math.round(SW*PH/PW);const c=document.createElement('canvas');c.width=SW;c.height=SH;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,SW,SH);samp=g.getImageData(0,0,SW,SH).data;
  // lay out lines of words
  // normalise brightness so the portrait reads clearly
  const ls=[];for(let i=0;i<samp.length;i+=4)ls.push(samp[i]*.299+samp[i+1]*.587+samp[i+2]*.114);const so=[...ls].sort((a,b)=>a-b),lo=so[(so.length*.03)|0],hi=so[(so.length*.985)|0];
- const nl=v=>Math.pow(Math.max(0,Math.min(1,(v-lo)/Math.max(1,hi-lo))),.85);
- words=[];const sizes=[4,4.5,5,5.5,6,7];let y=0,k=0;const used=new Set();
+ const nl=v=>Math.pow(Math.max(0,Math.min(1,(v-lo)/Math.max(1,hi-lo))),1.25);
+ words=[];const sizes=[3.2,3.6,4,4.4,5,5.8];let y=0,k=0;const used=new Set();
  const mc=document.createElement('canvas').getContext('2d');const wcache={};
  const wid=(t,fs)=>{const key=t;if(!(key in wcache)){mc.font='100px '+FONT;wcache[key]=mc.measureText(t).width/100}return wcache[key]*fs};
  while(y<PH){const fs=sizes[(k*7+3)%sizes.length]*(.9+((k*13)%5)*.05);y+=fs*1.02;let x=-((k*37)%40);
@@ -88,18 +88,22 @@ function build(im){
    words.push({x,y,fs,w,t,li,lum,r,g:gg,b,ph:Math.random()*6.28});used.add(li);x+=w+fs*.45}
   k++}
  // hero word near the face centre
- let best=null,bd=1e9;const hx=PW*.5,hy=PH*.45;
+ let best=null,bd=1e9;const hx=PW*.40,hy=PH*.22;
  for(const w of words){const d=Math.hypot(w.x+w.w/2-hx,w.y-hy);if(d<bd){bd=d;best=w}}
  best.t='I love you';best.li=0;best.w=wid('I love you',best.fs);hero=best;
  $('cnt').textContent='words '+words.length.toLocaleString()+' · langs '+used.size;
+ // soft B/W underlay so the face reads clearly under the words
+ under=document.createElement('canvas');under.width=Math.min(1400,im.naturalWidth);under.height=Math.round(under.width*PH/PW);
+ {const u=under.getContext('2d');u.filter='grayscale(1) contrast(1.25) brightness(1.05)';u.drawImage(im,0,0,under.width,under.height)}
+ colUnder=document.createElement('canvas');colUnder.width=under.width;colUnder.height=under.height;{const u=colUnder.getContext('2d');u.filter='saturate(1.35) contrast(1.1) brightness(1.08)';u.drawImage(im,0,0,colUnder.width,colUnder.height)}
  // raster of the whole letter (B/W)
  RS=Math.min(3,4096/PW,4096/PH);raster=document.createElement('canvas');raster.width=PW*RS|0;raster.height=PH*RS|0;
- const rg=raster.getContext('2d');rg.fillStyle='#050305';rg.fillRect(0,0,raster.width,raster.height);rg.scale(RS,RS);rg.textBaseline='alphabetic';
- let lf=0;for(const w of words){if(w.fs!==lf){rg.font=w.fs+'px '+FONT;lf=w.fs}const a=.05+.95*Math.pow(w.lum,1.1);rg.fillStyle=`rgba(242,236,240,${a.toFixed(3)})`;rg.fillText(w.t,w.x,w.y)}
+ const rg=raster.getContext('2d');rg.scale(RS,RS);rg.textBaseline='alphabetic';
+ let lf=0;for(const w of words){if(w.fs!==lf){rg.font=w.fs+'px '+FONT;lf=w.fs}const a=.035+.965*Math.pow(w.lum,1.2);rg.fillStyle=`rgba(242,236,240,${a.toFixed(3)})`;rg.fillText(w.t,w.x,w.y)}
  // spatial grid for fast lookups
  grid={};for(let i=0;i<words.length;i++){const w=words[i],gx=(w.x+w.w/2)/50|0,gy=w.y/50|0,kk=gx+','+gy;(grid[kk]||(grid[kk]=[])).push(i)}
 }
-let grid={};
+let grid={},under=null,colUnder=null;
 function near(x,y,r){const out=[];const x0=(x-r-60)/50|0,x1=(x+r+60)/50|0,y0=(y-r)/50|0,y1=(y+r)/50|0;for(let gx=x0;gx<=x1;gx++)for(let gy=y0;gy<=y1;gy++){const a=grid[gx+','+gy];if(a)for(const i of a)out.push(i)}return out}
 
 // ---------- camera + story ----------
@@ -166,11 +170,12 @@ function w2s(x,y){return[(x-cam.x)*cam.s+W/2,(y-cam.y)*cam.s+H/2]}
 function draw(tsec){
  const g=cx;g.setTransform(DPR,0,0,DPR,0,0);g.fillStyle='#050305';g.fillRect(0,0,W,H);
  const s=cam.s,vx0=cam.x-W/2/s,vy0=cam.y-H/2/s,vx1=cam.x+W/2/s,vy1=cam.y+H/2/s;
+ g.globalAlpha=.42;g.imageSmoothingEnabled=true;g.drawImage(under,(0-cam.x)*s+W/2,(0-cam.y)*s+H/2,PW*s,PH*s);g.globalAlpha=1;
  const live=s>RS*1.05;
  if(!live){g.imageSmoothingEnabled=true;g.drawImage(raster,0,0,raster.width,raster.height,(0-cam.x)*s+W/2,(0-cam.y)*s+H/2,PW*s,PH*s)}
  else{ // draw visible words as real text so they stay sharp
   g.textBaseline='alphabetic';let lf=0;const x0=(vx0-80)/50|0,x1=(vx1+80)/50|0,y0=(vy0-10)/50|0,y1=(vy1+20)/50|0;
-  for(let gy=y0;gy<=y1;gy++)for(let gx=x0;gx<=x1;gx++){const a=grid[gx+','+gy];if(!a)continue;for(const i of a){const w=words[i];if(w.x>vx1||w.x+w.w<vx0||w.y<vy0||w.y-w.fs>vy1)continue;const fs=w.fs*s;if(fs!==lf){g.font=fs+'px '+FONT;lf=fs}g.fillStyle=`rgba(242,236,240,${(.05+.95*Math.pow(w.lum,1.1)).toFixed(3)})`;const [sx,sy]=w2s(w.x,w.y);g.fillText(w.t,sx,sy)}}}
+  for(let gy=y0;gy<=y1;gy++)for(let gx=x0;gx<=x1;gx++){const a=grid[gx+','+gy];if(!a)continue;for(const i of a){const w=words[i];if(w.x>vx1||w.x+w.w<vx0||w.y<vy0||w.y-w.fs>vy1)continue;const fs=w.fs*s;if(fs!==lf){g.font=fs+'px '+FONT;lf=fs}g.fillStyle=`rgba(242,236,240,${(.035+.965*Math.pow(w.lum,1.2)).toFixed(3)})`;const [sx,sy]=w2s(w.x,w.y);g.fillText(w.t,sx,sy)}}}
  // hero glow while close to the first word
  const heroAmt=cl((s/fitS-6)/14);
  if(heroAmt>0)glowWords(hero.x+hero.w/2,hero.y-hero.fs*.35,hero.w*3.2,heroAmt,tsec,true);
@@ -180,7 +185,8 @@ function draw(tsec){
 function glowWords(x,y,R,amt,tsec,intro){
  const g=cx,s=cam.s;const [sx,sy]=w2s(x,y);
  // darken under the spot so floating words read cleanly
- let rad=g.createRadialGradient(sx,sy,0,sx,sy,R*s*1.1);rad.addColorStop(0,`rgba(5,3,5,${(intro?.97:.8)*amt})`);rad.addColorStop(intro?.75:0,`rgba(5,3,5,${(intro?.97:.8)*amt})`);rad.addColorStop(1,'rgba(5,3,5,0)');g.fillStyle=rad;g.fillRect(sx-R*s*1.2,sy-R*s*1.2,R*s*2.4,R*s*2.4);
+ let rad=g.createRadialGradient(sx,sy,0,sx,sy,R*s*1.1);rad.addColorStop(0,`rgba(5,3,5,${(intro?.97:.35)*amt})`);rad.addColorStop(intro?.75:0,`rgba(5,3,5,${(intro?.97:.35)*amt})`);rad.addColorStop(1,'rgba(5,3,5,0)');g.fillStyle=rad;g.fillRect(sx-R*s*1.2,sy-R*s*1.2,R*s*2.4,R*s*2.4);
+ if(!intro&&colUnder){for(const [k,al] of [[1,.3],[.75,.3],[.5,.3]]){g.save();g.beginPath();g.arc(sx,sy,R*s*k,0,6.283);g.clip();g.globalAlpha=al*amt;g.drawImage(colUnder,(0-cam.x)*s+W/2,(0-cam.y)*s+H/2,PW*s,PH*s);g.restore()}}
  const ids=near(x,y,R);let tipW=null,td=1e9,ar=0,ag=0,ab=0,n=0;
  g.save();g.globalCompositeOperation='lighter';g.textBaseline='alphabetic';
  for(const i of ids){const w=words[i];const d=intro?Math.hypot((w.x+w.w/2-x)*.5,w.y-w.fs*.35-y):Math.hypot(w.x+w.w/2-x,w.y-w.fs*.35-y);if(d>R)continue;const f=Math.pow(1-d/R,1.2)*amt;
