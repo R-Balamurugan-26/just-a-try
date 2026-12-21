@@ -89,7 +89,7 @@ function build(im){
   k++}
  // hero word near the face centre
  let best=null,bd=1e9;const hx=PW*.40,hy=PH*.22;
- for(const w of words){const d=Math.hypot(w.x+w.w/2-hx,w.y-hy);if(d<bd){bd=d;best=w}}
+ const hw=wid('I love you',6);for(const w of words){if(w.w<wid('I love you',w.fs)*1.05)continue;const d=Math.hypot(w.x+w.w/2-hx,w.y-hy);if(d<bd){bd=d;best=w}}
  best.t='I love you';best.li=0;best.w=wid('I love you',best.fs);hero=best;
  $('cnt').textContent='words '+words.length.toLocaleString()+' · langs '+used.size;
  // soft B/W underlay so the face reads clearly under the words
